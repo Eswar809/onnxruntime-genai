@@ -220,10 +220,11 @@ def run_benchmark_memory(args, batch_size, prompt_length, generation_length, max
 
     monitor_thread.start()
 
-    metrics = run_benchmark(args, batch_size, prompt_length, generation_length, max_length)
-
-    stop_monitoring = True
-    monitor_thread.join()
+    try:
+        metrics = run_benchmark(args, batch_size, prompt_length, generation_length, max_length)
+    finally:
+        stop_monitoring = True
+        monitor_thread.join()
 
     if IS_NVIDIA_SYSTEM:
         metrics.append(peak_gpu_memory)
